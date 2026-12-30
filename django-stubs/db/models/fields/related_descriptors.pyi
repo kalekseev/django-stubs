@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, Generic, TypeVar
+from typing import Any, Generic, TypeAlias
 
 from django.core.exceptions import ObjectDoesNotExist
 from django.db.models.base import Model
@@ -8,11 +8,18 @@ from django.db.models.fields.mixins import FieldCacheMixin
 from django.db.models.fields.related import OneToOneField, RelatedField
 from django.db.models.fields.reverse_related import ManyToManyRel, OneToOneRel
 
-# Re-exported for compatibility with django-stubs, which defines RelatedManager here.
+# Re-exported for compatibility with django-stubs, which defines RelatedManager
+# and ManyRelatedManager here (and django_stubs_ext.db.models.manager re-exports both).
+from django.db.models.manager import ManyToManyRelatedManager
 from django.db.models.manager import RelatedManager as RelatedManager
 from django.db.models.query import QuerySet
+from typing_extensions import TypeVar
 
 _T = TypeVar("_T")
+_To = TypeVar("_To", bound=Model)
+_Through = TypeVar("_Through", bound=Model, default=Model)
+
+ManyRelatedManager: TypeAlias = ManyToManyRelatedManager[_To, _Through]
 
 class ForwardManyToOneDescriptor:
     RelatedObjectDoesNotExist: type[ObjectDoesNotExist]
